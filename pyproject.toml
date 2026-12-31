@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "polyp-seg"
+version = "0.1.0"
+description = "Kvasir-SEG gastrointestinal polyp segmentation using ResNet34-UNet for consumer 12GB GPUs"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "torch>=2.2.0",
+  "torchvision>=0.17.0",
+  "numpy>=1.26.0",
+  "pillow>=10.2.0",
+  "datasets>=2.19.0",
+  "tqdm>=4.66.0",
+]
+
+[project.optional-dependencies]
+ui = ["gradio>=4.25.0"]
+dev = ["pytest>=8.0.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

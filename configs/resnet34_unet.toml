@@ -1,0 +1,26 @@
+[data]
+dataset_name = "kowndinya23/Kvasir-SEG"
+data_dir = "data/kvasir_seg"
+image_size = 256
+val_size = 100
+seed = 42
+
+[model]
+image_size = 256
+pretrained = true
+dropout = 0.1
+
+[train]
+output_dir = "checkpoints/resnet34_unet"
+seed = 42
+epochs = 40
+batch_size = 16
+learning_rate = 3e-4
+weight_decay = 1e-4
+bce_weight = 0.5
+dice_weight = 0.5
+mixed_precision = "bf16"
+num_workers = 0
+preload_ram = true
+threshold = 0.5
+preview_every = 5
